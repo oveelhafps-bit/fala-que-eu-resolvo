@@ -44,10 +44,10 @@ function muda(v) {
   if (usa && !html.classList.contains('usando')) { scrollTo({ top: 0, behavior: 'instant' }); html.classList.add('usando'); $('#resto').inert = $('footer').inert = true; if (!history.state?.usando) history.pushState({ usando: 1 }, ''); }
   if (!usa) { html.classList.remove('usando'); $('#resto').inert = $('footer').inert = false; }
   const sai = TELAS[de], entra = TELAS[v]; for (const k in TELAS) if (TELAS[k] !== sai && TELAS[k] !== entra) TELAS[k].hidden = true;
-  if (de === 'lista') depois(anima(lista, { opacity: [1, 0], y: [0, 70] }, SAI), () => { if (vista !== 'lista') lista.hidden = true; lista.style.opacity = lista.style.transform = ''; });
-  else depois(anima(sai, { opacity: 0, y: -24 }, SAI), () => { if (TELAS[vista] !== sai) sai.hidden = true; sai.style.opacity = sai.style.transform = ''; });
-  entra.hidden = false; anima(rotulo, { opacity: v === 'inicio' ? 1 : 0 }, SAI); $('.n', bCad).textContent = v === 'lista' ? 'Início' : 'Caderno'; $('[data-ic]', bCad).replaceChildren(...ic(v === 'lista' ? 'casa' : 'caderno').childNodes);
-  if (v === 'lista') { anima(chapa, { y: ['70vh', '0vh'] }, { type: 'spring', stiffness: 210, damping: 27 }); anima(cabeca, { opacity: [0, 1] }, { duration: .3, delay: .1 }); anima(lt, { fontStretch: ['62%', '122%'] }, { type: 'spring', stiffness: 140, damping: 15, delay: .12 }); }
+  if (de === 'lista') depois(anima(lista, { opacity: [1, 0], y: [0, 70] }, SAI), () => { if (vista !== 'lista') lista.hidden = true; });
+  else depois(anima(sai, { opacity: 0, y: -24 }, SAI), () => { if (TELAS[vista] !== sai) sai.hidden = true; });
+  entra.hidden = false; if (v === 'ouvindo' || v === 'escrita') anima(entra, { opacity: 1, y: 0 }, { duration: 0 }); anima(rotulo, { opacity: v === 'inicio' ? 1 : 0 }, SAI); $('.n', bCad).textContent = v === 'lista' ? 'Início' : 'Caderno'; $('[data-ic]', bCad).replaceChildren(...ic(v === 'lista' ? 'casa' : 'caderno').childNodes);
+  if (v === 'lista') { anima(lista, { opacity: 1, y: 0 }, { duration: 0 }); anima(chapa, { y: ['70vh', '0vh'] }, { type: 'spring', stiffness: 210, damping: 27 }); anima(cabeca, { opacity: [0, 1] }, { duration: .3, delay: .1 }); anima(lt, { fontStretch: ['62%', '122%'] }, { type: 'spring', stiffness: 140, damping: 15, delay: .12 }); }
   if (v === 'inicio') { anima(inicio, { opacity: [0, 1] }, { duration: .25 }); anima([...inicio.children], { y: [34, 0] }, { ...MOLA, delay: stagger(.05) }); contaInicio(); }
   vai(v);
 }
