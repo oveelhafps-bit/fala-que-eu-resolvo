@@ -80,8 +80,12 @@ $('#b-escrever').onclick = () => { trocar = null; escreve(); }; escrita.onsubmit
 campo.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) resolve(campo.value); };
 $('#corrigir').onclick = () => { trocar = cad.lote; escreve(ultima); };
 async function digita(t) { vivo.replaceChildren(); vivo.dataset.dica = ''; muda('ouvindo'); await espera(260); let s = ''; for (const w of t.split(' ')) { if (vista !== 'ouvindo') return; s += (s ? ' ' : '') + w; palavras(s); await espera(84); } await espera(300); if (vista === 'ouvindo') resolve(t); }
-const bEx = $('#exemplo'), tEx = $('#exemplo span'); let nEx = 0; tEx.textContent = '“' + EXEMPLOS[0] + '”'; bEx.onclick = () => { toque(); digita(EXEMPLOS[nEx]); };
-setInterval(async () => { if (calmo || vista !== 'inicio' || document.hidden || scrollY > 200 || bEx.matches(':hover, :focus-visible')) return; nEx = (nEx + 1) % 3; await depois(anima(tEx, { opacity: 0, y: -10 }, SAI), () => { tEx.textContent = '“' + EXEMPLOS[nEx] + '”'; anima(tEx, { opacity: [0, 1], y: [12, 0] }, MOLA); }); }, 5200);
+// o exemplo troca sozinho: um sobe enquanto o outro entra, sem ficar vazio
+const bEx = $('#exemplo'), caixaEx = $('#exemplo > span'); let nEx = 0, tEx = el('span', {}, '“' + EXEMPLOS[0] + '”'); caixaEx.append(tEx); bEx.onclick = () => { toque(); digita(EXEMPLOS[nEx]); };
+setInterval(() => {
+  if (calmo || vista !== 'inicio' || document.hidden || scrollY > 200 || bEx.matches(':hover, :focus-visible')) return; nEx = (nEx + 1) % 3; const velho = tEx; tEx = el('span', {}, '“' + EXEMPLOS[nEx] + '”'); caixaEx.append(tEx);
+  depois(anima(velho, { opacity: 0, y: -26 }, { duration: .3, ease: [.4, 0, 1, 1] }), () => velho.remove()); anima(tEx, { opacity: [0, 1], y: [30, 0] }, { ...MOLA, delay: .12 });
+}, 5600);
 
 /* ===================== separar e deixar pronto ===================== */
 function marca(onde, r, cheio) { onde.replaceChildren(); let p = 0; for (const x of [...r.itens].sort((a, b) => a.i - b.i)) { if (x.i < p) continue; if (x.i > p) onde.append(r.texto.slice(p, x.i)); onde.append(el('mark', cheio ? { style: { '--m': '100%' } } : {}, r.texto.slice(x.i, x.f))); p = x.f; } onde.append(r.texto.slice(p)); }
