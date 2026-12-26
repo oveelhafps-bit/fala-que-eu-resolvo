@@ -92,12 +92,20 @@ function comeca() {
   toque(20); if (!temVoz()) return escreve(); if (micTravado()) return escreve('', true);
   limpaVivo(); vivo.dataset.dica = 'Abrindo o microfone…'; muda('ouvindo'); app.classList.remove('aberto');
   const abriu = suspeito => { if (suspeito) setTimeout(() => { if (ouvido && !vivo.children.length) { naoOuviu.hidden = false; anima(naoOuviu, { opacity: [0, 1], y: [14, 0] }, MOLA); } }, 2400); vivo.dataset.dica = 'Pode falar. Embolado mesmo.'; app.classList.add('aberto'); toque([12, 40, 12]); if (mic) anima(mic.e, { luz: .9, liga: 1 }, { duration: .2 }); if (!vivo.children.length) anima(vivo, { scale: [.94, 1], opacity: [.4, 1] }, PULO); bPronto.hidden = false; contagem(0); anima(bPronto, { opacity: [0, 1], y: [40, 0] }, MOLA); respira(); };
-  try { ouvido = escuta({ pausa, aoAbrir: abriu, aoEsperar: contagem, aoOuvir: palavras, aoFim: t => { terminaOuvir(); t ? resolve(t, true) : sair(); }, aoErro: (m, denovo) => { terminaOuvir(); if (denovo) sair(); else escreve(); aviso(m); }, aoSurdo: () => { terminaOuvir(); toque([30, 60, 30]); escreve('', true); } }); } catch { terminaOuvir(); return escreve(); }
+  let ouviVoz = 0; const nivel = (f, fala) => { if (!fala || !ouvido) return; const t = performance.now(); if (t - ouviVoz < 260) return; if (!ouviVoz && !vivo.children.length) vivo.dataset.dica = 'Tô te ouvindo…'; ouviVoz = t; if (!calmo) pulsa(); if (mic) anima(mic.e, { bate: [Math.min(1, .35 + f * 9), 0] }, { duration: .3 }); };
+  try { ouvido = escuta({ pausa, aoAbrir: abriu, aoNivel: nivel, aoPreparar: chegando, aoEsperar: contagem, aoOuvir: palavras, aoFim: t => { terminaOuvir(); t ? resolve(t, true) : sair(); }, aoErro: (m, denovo) => { terminaOuvir(); if (denovo) sair(); else escreve(); aviso(m); }, aoSurdo: () => { terminaOuvir(); toque([30, 60, 30]); escreve('', true); } }); } catch { terminaOuvir(); return escreve(); }
   falar.setAttribute('aria-label', 'Terminar de falar'); if (mic) setTimeout(() => { if (!app.classList.contains('aberto') && ouvido) anima(mic.e, { luz: .12, liga: 0 }, { duration: .2 }); }, 60);
+}
+// a primeira vez no iPhone baixa a rede que entende a voz. Enquanto isso já dá pra falar: a gravação espera
+const chega = $('#chega'), chegaB = $('b', chega), chegaI = $('i', chega);
+function chegando(f, gravou) {
+  if (f === 2) { if (!chega.hidden) { anima(chegaI, { scaleX: 1 }, { duration: .2 }); depois(anima(chega, { opacity: 0, y: 20 }, SAI), () => { chega.hidden = true; }); } if (gravou && ouvido && !vivo.children.length) vivo.dataset.dica = 'Entendendo…'; return; }
+  if (chega.hidden) { chega.hidden = false; anima(chega, { opacity: [0, 1], y: [30, 0] }, MOLA); } chegaB.textContent = f >= 1 ? 'Ligando o ouvido…' : `Baixando o ouvido do app: ${Math.round(f * 100)}%`; anima(chegaI, { scaleX: f }, { duration: .3, ease: 'linear' });
+  if (gravou && !vivo.children.length) { vivo.dataset.dica = 'Já gravei o que você falou.'; bPronto.hidden = true; }
 }
 function respira() { if (!ouvido) return; if (!calmo) pulsa(); setTimeout(respira, 1500); }
 naoOuviu.onclick = () => { ouvido?.cancela(); terminaOuvir(); escreve(); };
-function terminaOuvir() { ouvido = null; naoOuviu.hidden = true; contagem(0); bPronto.hidden = true; app.classList.remove('aberto'); falar.setAttribute('aria-label', 'Falar'); if (mic) anima(mic.e, { luz: 0, liga: 0 }, { duration: .3 }); }
+function terminaOuvir() { ouvido = null; chega.hidden = true; naoOuviu.hidden = true; contagem(0); bPronto.hidden = true; app.classList.remove('aberto'); falar.setAttribute('aria-label', 'Falar'); if (mic) anima(mic.e, { luz: 0, liga: 0 }, { duration: .3 }); }
 falar.onclick = () => ouvido ? ouvido.para() : comeca();
 
 /* ===================== escrever e exemplos ===================== */

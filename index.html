@@ -44,11 +44,12 @@
   </div>
 
   <div id="ouvindo" hidden><div class="fichas" role="status" aria-live="polite" aria-label="O que já entendi"></div><p class="vivo"></p><button type="button" class="link" id="nao-ouviu" hidden>Não apareceu? Falar pelo teclado</button></div>
+  <div id="chega" role="status" hidden><b></b><span aria-hidden="true"><i></i></span><small>Só na primeira vez, uns 65 MB. Depois a voz vira texto dentro do seu celular.</small></div>
   <button type="button" id="pronto" hidden><i aria-hidden="true"></i><span>Pronto</span></button>
 
   <form id="escrita" hidden>
     <label for="campo">O que você precisa resolver?</label>
-    <p class="travou" hidden>O iPhone travou o microfone do site. É um defeito do iOS 27, a Apple já está arrumando. <b>Pelo teclado funciona igual.</b></p>
+    <p class="travou" hidden>O microfone do iPhone travou. Feche o Safari de vez, arrastando ele pra cima, e abra de novo. <b>Pelo teclado já dá pra falar agora.</b></p>
     <textarea id="campo" rows="5" placeholder="Ex.: avisar o Carlos que vou atrasar, comprar ração, boleto vence sexta"></textarea>
     <div class="fichas" id="fichas-e"></div>
     <button class="bt escuro" type="submit"><i aria-hidden="true"></i><span>Resolver</span></button>
@@ -114,7 +115,7 @@
   </section>
 
   <section id="segredo" class="faixa laranja" aria-labelledby="segredo-t">
-    <div class="miolo dois"><h2 id="segredo-t">O que você fala fica com você.</h2><div class="gr"><p>Tudo é separado dentro do seu aparelho. Não tem cadastro, não tem anúncio e não tem servidor guardando seus recados.</p><p id="excecao">Só uma coisa passa por fora: quem transforma a voz em texto é o serviço de voz do próprio celular, da Apple ou do Google.</p></div></div>
+    <div class="miolo dois"><h2 id="segredo-t">O que você fala fica com você.</h2><div class="gr"><p>Tudo é separado dentro do seu aparelho. Não tem cadastro, não tem anúncio e não tem servidor guardando seus recados.</p><p id="excecao">No iPhone com iOS 27 e no Firefox, até a voz vira texto dentro do aparelho. Nos outros, quem faz essa parte é o serviço de voz do próprio celular, da Apple ou do Google.</p></div></div>
   </section>
 
   <section id="duvidas" class="faixa escura" aria-labelledby="duvidas-t">
@@ -122,7 +123,7 @@
       <h2 id="duvidas-t">Perguntas rápidas</h2>
       <details><summary>Ele manda a mensagem sozinho?</summary><p>Não. Ele escreve e abre o WhatsApp com o texto pronto. Quem aperta enviar é você.</p></details>
       <details><summary>Preciso falar certinho?</summary><p>Não. Fale como fala com alguém. Se ele entender errado, toque em “Corrigir o que ouvi”, arrume o texto e pronto.</p></details>
-      <details><summary>Funciona em qualquer celular?</summary><p>No Safari do iPhone e no Chrome do Android, é só tocar no microfone laranja. Nos outros, use o microfone do próprio teclado: o resultado é o mesmo.</p></details>
+      <details><summary>Funciona em qualquer celular?</summary><p>No Safari, no Chrome, no Edge e no Firefox, é só tocar no microfone laranja. Se o microfone não abrir, dá pra falar pelo teclado: o resultado é o mesmo.</p></details>
       <details><summary>Ele toca alarme?</summary><p>Não. Pra ser avisado na hora, toque em “Pôr na agenda”. Aí quem avisa é a agenda do seu celular.</p></details>
       <details><summary>Onde ficam minhas anotações?</summary><p>No navegador deste aparelho. Se você limpar os dados do site ou trocar de celular, elas não vão junto.</p></details>
       <details><summary>Quanto custa?</summary><p>Nada. Sem plano, sem anúncio e sem limite de uso.</p></details>
