@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fala que eu resolvo</title>
+<meta name="claude:search" content="Aplicativo de voz em português: a pessoa fala tudo embolado e recebe separado e pronto. Recado vira mensagem com botão do WhatsApp, compra vira lista, conta vira boleto com data e compromisso vai pra agenda. Fundo laranja, microfone em 3D e muita animação.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Fale tudo de uma vez, embolado mesmo. O recado sai escrito, a compra vai pra lista e a conta ganha data. Grátis e sem cadastro.">
+<meta name="theme-color" content="#ff6a13">
+<link rel="canonical" href="https://oveelhafps-bit.github.io/fala-que-eu-resolvo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Fala que eu resolvo">
+<meta property="og:title" content="Fala que eu resolvo">
+<meta property="og:description" content="Fale tudo de uma vez. O recado sai escrito, a compra vai pra lista e a conta ganha data.">
+<meta property="og:url" content="https://oveelhafps-bit.github.io/fala-que-eu-resolvo/">
+<meta property="og:image" content="https://oveelhafps-bit.github.io/fala-que-eu-resolvo/img/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Fala">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="vendor/motion.js">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/secoes.css">
+</head>
+<body>
+<a class="pula" href="#falar">Pular para o microfone</a>
+
+<main>
+<div id="app" data-v="inicio">
+  <header id="topo"><button class="x" id="fechar" aria-label="Fechar"><span data-ic="x"></span></button><span class="marca-topo">Fala que eu resolvo</span></header>
+
+  <div id="inicio">
+    <h1>Fala que eu resolvo.</h1>
+    <p class="sub">Diga tudo de uma vez, embolado mesmo. O recado sai escrito, a compra vai pra lista e a conta ganha data.</p>
+    <button id="exemplo"><small>Toque pra ver um exemplo</small><span></span></button>
+  </div>
+
+  <div id="ouvindo" hidden><p class="vivo" aria-live="polite"></p></div>
+
+  <form id="escrita" hidden>
+    <label for="campo">O que você precisa resolver?</label>
+    <textarea id="campo" rows="5" placeholder="Ex.: avisar o Carlos que vou atrasar, comprar ração, boleto vence sexta"></textarea>
+    <button class="bt escuro" type="submit">Resolver</button>
+    <p class="dica">Toque no microfone do teclado pra falar em vez de digitar.</p>
+  </form>
+
+  <div id="lista" hidden>
+    <div class="cabeca"><h2 id="lt">Caderno</h2><p class="dito"></p><button class="link" id="corrigir">Corrigir o que ouvi</button></div>
+    <div class="chapa">
+      <div class="abas" role="tablist" aria-label="Caderno"><i></i><button role="tab" id="aba-r" aria-controls="p-resolver">Pra resolver <b>0</b></button><button role="tab" id="aba-c" aria-controls="p-compras">Compras <b>0</b></button></div>
+      <div class="painel" id="p-resolver" role="tabpanel" aria-labelledby="aba-r"></div>
+      <div class="painel" id="p-compras" role="tabpanel" aria-labelledby="aba-c" hidden></div>
+    </div>
+  </div>
+
+  <i class="onda"></i><i class="onda"></i><i class="onda"></i>
+  <img id="mic-foto" src="img/microfone.webp" alt="" width="600" height="1000" hidden>
+  <canvas id="mic" aria-hidden="true"></canvas>
+  <div id="doca"><button class="lado" id="b-escrever"><span data-ic="teclado"></span>Escrever</button><span></span><button class="lado" id="b-caderno"><span data-ic="caderno"></span><span class="n">Caderno</span><em hidden></em></button></div>
+  <button id="falar" aria-label="Falar"></button><p id="rotulo" aria-hidden="true">Toque<br>e fale</p>
+</div>
+
+<div id="resto">
+  <section id="como" aria-labelledby="como-t">
+    <div class="preso">
+      <h2 id="como-t"><span>Entra embolado.</span><span>Sai separado.</span></h2>
+      <p class="frase-demo">“Avisa a Ana que chego às 8, comprar café e pão, a luz vence dia 10 e dentista terça às 3”</p>
+      <div class="mesa" aria-hidden="true">
+        <div class="obj o-msg"><p>Oi, Ana! Passando pra avisar que chego às 8.</p><small>18:42</small></div>
+        <div class="obj o-cupom"><b>Compras</b><span>Café</span><span>Pão</span></div>
+        <div class="obj o-boleto"><b>Conta de luz</b><span>Vence dia 10</span></div>
+        <div class="obj o-folha"><i>terça</i><b>29</b><span>Dentista, 15h</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jeitos" class="faixa escura" aria-labelledby="jeitos-t">
+    <div class="miolo dois">
+      <div><h2 id="jeitos-t">O mesmo recado, em três jeitos.</h2><p class="gr">Você fala do seu jeito. Ele escreve do jeito que a conversa pede, e você ainda pode mudar uma palavra ou outra antes de mandar.</p></div>
+      <div class="demo-tom"><div class="tons" role="radiogroup" aria-label="Jeito de falar"><i></i><button role="radio" aria-checked="true">Normal</button><button role="radio" aria-checked="false">Direto</button><button role="radio" aria-checked="false">Formal</button></div><p class="balaozao"></p></div>
+    </div>
+  </section>
+
+  <section id="mais" class="faixa clara" aria-labelledby="mais-t">
+    <div class="miolo">
+      <h2 id="mais-t">Depois de separar, ele adianta.</h2>
+      <dl>
+        <div><dt><span data-ic="zap"></span>Abre a conversa certa</dt><dd>Guarde o número do Carlos uma vez. Na próxima, “avisa o Carlos” já abre a conversa dele com o texto pronto.</dd></div>
+        <div><dt><span data-ic="agenda"></span>Põe na agenda</dt><dd>Conta e compromisso vão pra agenda do celular, já com aviso. Dois toques.</dd></div>
+        <div><dt><span data-ic="boleto"></span>Confere o boleto</dt><dd>Cole o código e veja banco, valor e vencimento. Se não bater com o que você falou, ele avisa.</dd></div>
+        <div><dt><span data-ic="sacola"></span>Manda a lista de compras</dt><dd>Vai pro WhatsApp de quem já está no mercado, com quantidade e tudo.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="instalar" class="faixa clara" aria-labelledby="instalar-t">
+    <div class="miolo dois">
+      <div><h2 id="instalar-t">Deixe na tela do celular.</h2><p class="gr">Abre como aplicativo, em tela cheia, e o caderno funciona até sem internet.</p><button class="bt" id="bt-instalar" hidden>Instalar agora</button></div>
+      <div class="aparelhos"><div class="abas duas" role="tablist" aria-label="Seu celular"><button role="tab" data-aparelho="iphone" aria-selected="true">iPhone</button><button role="tab" data-aparelho="android" aria-selected="false">Android</button></div>
+        <ol data-passos="iphone"><li>Abra este site no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b>, o quadrado com a seta pra cima.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li></ol>
+        <ol data-passos="android" hidden><li>Abra este site no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b>, no canto de cima.</li><li>Escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li></ol></div>
+    </div>
+  </section>
+
+  <section id="segredo" class="faixa laranja" aria-labelledby="segredo-t">
+    <div class="miolo dois"><h2 id="segredo-t">O que você fala fica com você.</h2><div class="gr"><p>Tudo é separado dentro do seu aparelho. Não tem cadastro, não tem anúncio e não tem servidor guardando seus recados.</p><p id="excecao">Só uma coisa passa por fora: quem transforma a voz em texto é o serviço de voz do próprio celular, da Apple ou do Google.</p></div></div>
+  </section>
+
+  <section id="duvidas" class="faixa escura" aria-labelledby="duvidas-t">
+    <div class="miolo">
+      <h2 id="duvidas-t">Perguntas rápidas</h2>
+      <details><summary>Ele manda a mensagem sozinho?</summary><p>Não. Ele escreve e abre o WhatsApp com o texto pronto. Quem aperta enviar é você.</p></details>
+      <details><summary>Preciso falar certinho?</summary><p>Não. Fale como fala com alguém. Se ele entender errado, toque em “Corrigir o que ouvi”, arrume o texto e pronto.</p></details>
+      <details><summary>Funciona em qualquer celular?</summary><p>No Safari do iPhone e no Chrome do Android, é só tocar no microfone laranja. Nos outros, use o microfone do próprio teclado: o resultado é o mesmo.</p></details>
+      <details><summary>Ele toca alarme?</summary><p>Não. Pra ser avisado na hora, toque em “Pôr na agenda”. Aí quem avisa é a agenda do seu celular.</p></details>
+      <details><summary>Onde ficam minhas anotações?</summary><p>No navegador deste aparelho. Se você limpar os dados do site ou trocar de celular, elas não vão junto.</p></details>
+      <details><summary>Quanto custa?</summary><p>Nada. Sem plano, sem anúncio e sem limite de uso.</p></details>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="faixa escura">
+  <div class="miolo rodape">
+    <p class="nome" aria-hidden="true">Fala.</p>
+    <nav aria-label="Outros sites"><p>Do mesmo criador</p><a href="https://oveelhafps-bit.github.io/e-golpe/"><b>É golpe?</b><span>Confere mensagem, link, boleto e Pix</span></a><a href="https://oveelhafps-bit.github.io/janta/"><b>Janta</b><span>Três opções com o que tem na geladeira</span></a></nav>
+    <p class="fino">Feito por oveelhagod. WhatsApp é marca da Meta. Este site não tem ligação com ela.</p>
+  </div>
+</footer>
+
+<div id="folhas"></div>
+<div id="avisos" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:16px;background:#1c1612;color:#fff;margin:0;z-index:99">Este site precisa de JavaScript ligado pra ouvir e separar o que você fala.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
