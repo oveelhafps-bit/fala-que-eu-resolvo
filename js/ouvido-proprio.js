@@ -15,10 +15,11 @@ export function prepara() {
     trab = new Worker(new URL('./ouvido-trabalho.js', import.meta.url), { type: 'module' }); const caiu = m => { trab?.terminate(); trab = abrindo = null; andou = 0; for (const p of pedidos.values()) p.ruim(new Error(m)); pedidos.clear(); ruim(new Error(m)); };
     trab.onerror = e => { e.preventDefault?.(); caiu('motor'); }; trab.onmessage = ({ data: d }) => {
       if (d.ligando) poe(QUEDA, quedas + 10); else if (d.andou != null) { andou = Math.min(1, d.andou); curiosos.forEach(f => f(andou)); } else if (d.pronto) { poe(QUEDA, quedas = 0); andou = 2; curiosos.forEach(f => f(2)); ok(); } else if (d.n && pedidos.has(d.n)) { const p = pedidos.get(d.n); pedidos.delete(d.n); d.erro ? p.ruim(new Error(d.erro)) : p.ok(d); } else if (d.erro) caiu(d.erro);
-    }; trab.postMessage({ abre: 1 });
+    }; trab.postMessage({ abre: 1, assunto: tema });
   });
 }
-const entende = (som, parcial) => prepara().then(() => new Promise((ok, ruim) => { const k = ++n; pedidos.set(k, { ok, ruim }); trab.postMessage({ n: k, som, parcial }, [som.buffer]); }));
+let tema = ''; // palavras que este site espera ouvir
+const entende = (som, parcial) => prepara().then(() => new Promise((ok, ruim) => { const k = ++n; pedidos.set(k, { ok, ruim }); trab.postMessage({ n: k, som, parcial, assunto: tema }, [som.buffer]); }));
 
 /* ---------- o microfone ---------- */
 // de qualquer taxa para 16 mil por segundo, com filtro
@@ -46,7 +47,8 @@ async function abreMic(novo) {
 
 /* ---------- uma escuta ---------- */
 const RUIM = { NotAllowedError: 'O microfone está bloqueado pra este site. Libere nos ajustes do navegador, ou escreva.', NotFoundError: 'Não achei o microfone deste aparelho. Dá pra escrever.', NotReadableError: 'Outro app está usando o microfone. Feche ele e toque de novo.' };
-export function escutaPropria({ aoAbrir = () => {}, aoOuvir, aoEsperar = () => {}, aoFim, aoErro, aoSurdo, aoPreparar = () => {}, aoNivel = () => {}, pausa = () => 1300 }) {
+export function escutaPropria({ aoAbrir = () => {}, aoOuvir, aoEsperar = () => {}, aoFim, aoErro, aoSurdo, aoPreparar = () => {}, aoNivel = () => {}, pausa = () => 1300, assunto = '' }) {
+  tema = assunto;
   const P = []; let total = 0, zeros = 0, tentou = 0, aberto = false, acabou = false, texto = '', piso = 1, falou = 0, voz = 0, inicio = -1, lidoAte = 0, lendo = false, quer = false, folga = 0, avisou = false, mudouEm = 0, t0 = performance.now(), nasceu = 0;
   const agora = () => performance.now(), seg = x => x * 16000 | 0, curioso = f => { if (!acabou) aoPreparar(f, quer); }; curiosos.add(curioso); if (!pronto()) curioso(andou);
   const trecho = ate => { const de = Math.max(0, inicio - seg(.4)), fim = Math.min(total, ate); const x = new Float32Array(Math.max(0, fim - de)); let p = 0; for (const b of P) { const a = Math.max(p, de), z = Math.min(p + b.length, fim); if (z > a) x.set(b.subarray(a - p, z - p), a - de); p += b.length; } return x; };

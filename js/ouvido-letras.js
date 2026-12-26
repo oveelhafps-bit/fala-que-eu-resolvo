@@ -27,11 +27,15 @@ export function leSimples(p, passos, L, letras) { let s = '', ant = -1; for (let
 
 // noção de frase: palavras que existem, e o que costuma vir depois do quê
 const PESO = .9, PALAVRA = 3.2, INVENTADA = 15, FEIXE = 28, limpa = s => s.toLowerCase();
-export function abreFrases({ p, c, fim, b, h, m }) {
+// palavra de cozinha que não aparece em legenda de filme
+const EXTRA = new Set('couves bistecas bisteca costelinhas palmitos wrap wraps tortilhas quiabos chuchus alcatra contrafilé coxão sobrecoxas linguiças calabresa muçarela coalho catupiry penne talharim nissin aipim macaxeira champignon shimeji shitake passata sugo pimentões tilápia merluza pescada couve-flor cheiro-verde grão-de-bico batata-doce cominho'.split(' ')), COMECO = new Set([...EXTRA].flatMap(w => Array.from(w, (_, i) => w.slice(0, i + 1))));
+// assunto: as palavras que o site espera ouvir ganham preferência (na Janta, os ingredientes)
+export function abreFrases({ p, c, fim, b, h, m }, assunto = '', custo = 5) {
+  const A = new Set(assunto.split(' ').filter(Boolean)), AC = new Set([...A].flatMap(w => Array.from(w, (_, i) => w.slice(0, i + 1))));
   const V = p.split(' '), C = Uint8Array.from(atob(c), x => x.charCodeAt(0)), N = V.length, par = new Map(); for (const l of b.split(';')) { const [a, r] = l.split(':'); for (const x of r.split(',')) { const [w, k] = x.split('.'); par.set(+a * 65536 + parseInt(w, 16), parseInt(k, 16) / 12); } }
   const acha = s => { let a = 0, z = N; while (a < z) { const m = a + z >> 1; V[m] < s ? a = m + 1 : z = m; } return a; };
   // custo de uma palavra depois da outra, em nats
-  return { h: new Set(h.split(' ')), m: new Set(m.split(' ')), ini: N, fim: a => par.get(a * 65536 + N + 1) ?? fim / 12 + 1.6, palavra(a, s) { const i = acha(s); if (V[i] !== s) return [INVENTADA + s.length * .35, N + 2]; return [par.get(a * 65536 + i) ?? C[i] / 12 + 1.6, i]; }, comeca: s => { const i = acha(s); return i < N && V[i].startsWith(s); } };
+  return { h: new Set(h.split(' ')), m: new Set(m.split(' ')), ini: N, fim: a => par.get(a * 65536 + N + 1) ?? fim / 12 + 1.6, palavra(a, s) { const i = acha(s), meu = A.has(s); if (V[i] !== s) return [meu ? custo : EXTRA.has(s) ? 10.5 : INVENTADA + s.length * .35, N + 2]; const c = par.get(a * 65536 + i) ?? C[i] / 12 + 1.6; return [meu ? Math.min(c, custo) : c, i]; }, comeca: s => { const i = acha(s); return i < N && V[i].startsWith(s) || COMECO.has(s) || AC.has(s); } };
 }
 // lê várias hipóteses ao mesmo tempo e fica com a que soa como frase de verdade
 export function le(P, passos, L, letras, F, parcial) {
