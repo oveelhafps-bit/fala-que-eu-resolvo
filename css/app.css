@@ -55,7 +55,12 @@
 #escrita { position: absolute; inset: calc(76px + var(--t)) 0 auto; padding: 0 var(--e); z-index: 6; display: grid; gap: 12px; max-width: 640px; margin: auto; }
 #escrita label { font-weight: 800; font-stretch: 116%; font-size: 26px; line-height: 1.05; letter-spacing: -.02em; }
 #escrita textarea { font-size: 20px; line-height: 1.36; border: 0; border-radius: 18px; padding: 16px; resize: none; }
-#escrita .dica { font-size: 16px; font-weight: 500; }
+.travou { font-size: 16.500px; line-height: 1.4; font-weight: 500; background: #ffd9c2; border-radius: 14px; padding: 12px 15px; } #escrita .fichas { margin: -4px -14px; max-height: 118px; overflow-y: auto; }
+#escrita .bt { position: relative; overflow: hidden; } #escrita .bt > i { position: absolute; inset: 0; background: var(--laranja); opacity: .55; transform: scaleX(0); transform-origin: 0 50%; } #escrita .bt > span { position: relative; }
+/* a última fileira do teclado, com o microfone aceso */
+#tecla { border: 0; background: none; padding: 4px 0; display: grid; gap: 10px; justify-items: center; font-weight: 700; font-size: 16.500px; } .fileira { width: 100%; max-width: 420px; display: grid; grid-template-columns: 52px 1fr 52px; gap: 8px; align-items: center; background: #ff8a43; border-radius: 16px; padding: 8px; } .fileira i { font-style: normal; height: 44px; border-radius: 9px; display: grid; place-items: center; } .fileira .barra { background: #ffb98f; font-size: 15px; font-weight: 600; } .fileira .m { background: #fff; position: relative; } .fileira .m::after { content: ""; position: absolute; inset: 0; border-radius: 9px; box-shadow: 0 0 0 3px #fff; animation: chama 1.5s infinite; } @keyframes chama { from { opacity: .9; } to { opacity: 0; transform: scale(1.5); } }
+.com-teclado #escrita { gap: 9px; inset: calc(66px + var(--t)) 0 auto; } .com-teclado #escrita label, .com-teclado .travou, .com-teclado #tecla, .com-teclado .lado { display: none; } .com-teclado #campo { height: 104px; } .com-teclado #escrita .fichas { max-height: 108px; }
+#nao-ouviu { align-self: flex-start; font-weight: 700; margin-bottom: 10px; }
 
 /* caderno */
 #lista { position: absolute; inset: calc(66px + var(--t)) 0 0; z-index: 2; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }

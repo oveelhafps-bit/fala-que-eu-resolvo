@@ -1,7 +1,7 @@
 // Fala que eu resolvo: do microfone ao caderno.
 import { $, $$, el, ic, poeIcones, anima, depois, calmo, espera, stagger, MOLA, PULO, SAI, toque, aviso, instalar } from './ui.js';
 import { entende, limpo, reais } from './motor.js';
-import { escuta, temVoz } from './ouvido.js';
+import { escuta, temVoz, micTravado } from './ouvido.js';
 import * as cad from './caderno.js';
 
 poeIcones(); instalar('Fala que eu resolvo'); cad.carrega();
@@ -58,22 +58,25 @@ $('#fechar').onclick = sair;
 addEventListener('keydown', e => { if (e.key === 'Escape' && vista !== 'inicio') sair(); });
 
 /* ===================== ouvir ===================== */
-const caixaF = $('.fichas'), bPronto = $('#pronto'), enche = $('#pronto i');
+const caixaF = $('#ouvindo .fichas'), caixaE = $('#fichas-e'), naoOuviu = $('#nao-ouviu'), bPronto = $('#pronto'), enche = $('#pronto i');
 const ICONE = { mensagem: 'zap', ligar: 'tel', compra: 'sacola', conta: 'boleto', agenda: 'agenda', tarefa: 'tarefa' };
 const curto = it => { const q = cad.quandoTxt(it); if (it.tipo === 'compra') { const l = it.lista.map(x => x.nome); return l.slice(0, 3).join(', ') + (l.length > 3 ? ` e mais ${l.length - 3}` : ''); } return it.titulo + (it.valor ? ', ' + reais(it.valor) : '') + (q ? ', ' + q : ''); };
 // vai entendendo enquanto a pessoa fala: cada pedido vira uma etiqueta na hora
-function entendeJa(t) {
-  rVivo = entende(t); const I = rVivo.itens; while (fichas.length > I.length) { const f = fichas.pop(); depois(anima(f, { opacity: 0, scale: .8 }, SAI), () => f.remove()); }
+function poeFichas(I, caixa) {
+  fichas = caixa.F ||= []; while (fichas.length > I.length) { const f = fichas.pop(); depois(anima(f, { opacity: 0, scale: .8 }, SAI), () => f.remove()); }
   I.forEach((it, k) => {
     const txt = curto(it); let f = fichas[k];
-    if (!f) { f = el('span.ficha', { 'data-tipo': it.tipo }, el('b', {}, ic(ICONE[it.tipo])), el('span', {}, txt)); fichas.push(f); caixaF.append(f); anima(f, { opacity: [0, 1], y: [46, 0], scale: [.7, 1], rotate: [k % 2 ? 5 : -5, 0] }, { ...PULO, opacity: { duration: .12 } }); toque(8); if (mic) anima(mic.e, { bate: [1, 0] }, { duration: .4 }); }
+    if (!f) { f = el('span.ficha', { 'data-tipo': it.tipo }, el('b', {}, ic(ICONE[it.tipo])), el('span', {}, txt)); fichas.push(f); caixa.append(f); anima(f, { opacity: [0, 1], y: [46, 0], scale: [.7, 1], rotate: [k % 2 ? 5 : -5, 0] }, { ...PULO, opacity: { duration: .12 } }); toque(8); if (mic) anima(mic.e, { bate: [1, 0] }, { duration: .4 }); }
     else if (f.lastChild.textContent !== txt) { if (f.dataset.tipo !== it.tipo) { f.dataset.tipo = it.tipo; f.firstChild.replaceChildren(ic(ICONE[it.tipo])); } f.lastChild.textContent = txt; anima(f, { scale: [1.05, 1] }, PULO); }
   });
-  caixaF.scrollTop = 9e9; caixaF.classList.toggle('cheia', caixaF.scrollHeight > caixaF.clientHeight + 4); let p = 0, ant = -1, antes = null; for (const s of vivo.children) { // cada pedido ganha um tom, com começo e fim redondos
+  caixa.scrollTop = 9e9; caixa.classList.toggle('cheia', caixa.scrollHeight > caixa.clientHeight + 4);
+}
+function entendeJa(t) {
+  rVivo = entende(t); const I = rVivo.itens; poeFichas(I, caixaF); let p = 0, ant = -1, antes = null; for (const s of vivo.children) { // cada pedido ganha um tom, com começo e fim redondos
     const k = I.findIndex(x => p >= x.i && p < x.f), c = k < 0 ? '' : 'ok t' + k % 2 + (k !== ant ? ' ini' : ''); if (antes && k !== ant) antes.classList.add('fim'); if (s.className !== c) s.className = c; ant = k; antes = k < 0 ? null : s; p += (s.dataset.p || '').length + 1;
   } antes?.classList.add('fim');
 }
-const limpaVivo = () => { vivo.classList.remove('cheia'); caixaF.classList.remove('cheia'); vivo.replaceChildren(); caixaF.replaceChildren(); fichas = []; rVivo = null; vivo.style.fontSize = ''; };
+const limpaVivo = () => { vivo.classList.remove('cheia'); caixaF.classList.remove('cheia'); vivo.replaceChildren(); caixaF.replaceChildren(); caixaE.replaceChildren(); caixaF.F = caixaE.F = null; fichas = []; rVivo = null; vivo.style.fontSize = ''; };
 // quanto silêncio fecha a escuta: pouco quando a frase já está inteira, mais quando ela parou no meio
 const NO_MEIO = /(?:^|\s)(?:e|de|da|do|das|dos|que|pra|pro|para|com|o|a|os|as|um|uma|no|na|em|por|ate|as|ao|meu|minha|mais|tambem|ai|depois|dia|sobre|se|ou|mas|porque|eu|hum|eh|ah|tipo|entao|preciso|tenho|vou|quero|comprar|avisar|ligar|pagar|mandar|falar|marcar)$/;
 const pausa = t => { const u = rVivo?.itens.at(-1); return NO_MEIO.test(limpo(t)) ? 2600 : !u ? 2300 : u.tipo === 'mensagem' && /Tudo bem\?$/.test(u.textos.normal) ? 2400 : /^(agenda|conta)$/.test(u.tipo) && !u.data ? 2100 : u.tipo === 'compra' ? 1800 : 1400; }; // lista de compras tem pausa entre um item e outro; médico e conta costumam vir com o dia depois
@@ -82,23 +85,36 @@ bPronto.onclick = () => { toque(15); contagem(0); ouvido?.para(); };
 function palavras(t) {
   const n = t.split(/\s+/).filter(Boolean), c = vivo.children; let i = 0; while (i < n.length && c[i] && c[i].dataset.p === n[i]) i++; while (c.length > i) c[c.length - 1].remove();
   const novas = []; for (; i < n.length; i++) { const s = el('span', { 'data-p': n[i] }, n[i] + ' '); vivo.append(s); novas.push(s); }
-  tamanho(t); entendeJa(t); vivo.scrollTop = 9e9; vivo.classList.toggle('cheia', vivo.scrollHeight > vivo.clientHeight + 4); if (novas.length) { anima(novas, { opacity: [0, 1], y: [22, 0], scaleX: [.55, 1] }, { ...PULO, delay: stagger(.04) }); pulsa(); }
+  naoOuviu.hidden = true; tamanho(t); entendeJa(t); vivo.scrollTop = 9e9; vivo.classList.toggle('cheia', vivo.scrollHeight > vivo.clientHeight + 4); if (novas.length) { anima(novas, { opacity: [0, 1], y: [22, 0], scaleX: [.55, 1] }, { ...PULO, delay: stagger(.04) }); pulsa(); }
 }
 const tamanho = t => { const k = t.length > 260 ? .54 : t.length > 150 ? .64 : t.length > 70 ? .78 : 1; vivo.style.fontSize = k === 1 ? '' : (largo() ? 52 : 34) * k + 'px'; };
 function comeca() {
-  toque(20); if (!temVoz()) { escreve(); aviso('Toque no microfone do teclado e fale. Depois, toque em Resolver.'); return; }
+  toque(20); if (!temVoz()) return escreve(); if (micTravado()) return escreve('', true);
   limpaVivo(); vivo.dataset.dica = 'Abrindo o microfone…'; muda('ouvindo'); app.classList.remove('aberto');
-  const abriu = () => { vivo.dataset.dica = 'Pode falar. Embolado mesmo.'; app.classList.add('aberto'); toque([12, 40, 12]); if (mic) anima(mic.e, { luz: .9, liga: 1 }, { duration: .2 }); if (!vivo.children.length) anima(vivo, { scale: [.94, 1], opacity: [.4, 1] }, PULO); bPronto.hidden = false; contagem(0); anima(bPronto, { opacity: [0, 1], y: [40, 0] }, MOLA); respira(); };
-  try { ouvido = escuta({ pausa, aoAbrir: abriu, aoEsperar: contagem, aoOuvir: palavras, aoFim: t => { terminaOuvir(); t ? resolve(t, true) : sair(); }, aoErro: (m, denovo) => { terminaOuvir(); if (denovo) sair(); else escreve(); aviso(m); } }); } catch { terminaOuvir(); return escreve(); }
+  const abriu = suspeito => { if (suspeito) setTimeout(() => { if (ouvido && !vivo.children.length) { naoOuviu.hidden = false; anima(naoOuviu, { opacity: [0, 1], y: [14, 0] }, MOLA); } }, 2400); vivo.dataset.dica = 'Pode falar. Embolado mesmo.'; app.classList.add('aberto'); toque([12, 40, 12]); if (mic) anima(mic.e, { luz: .9, liga: 1 }, { duration: .2 }); if (!vivo.children.length) anima(vivo, { scale: [.94, 1], opacity: [.4, 1] }, PULO); bPronto.hidden = false; contagem(0); anima(bPronto, { opacity: [0, 1], y: [40, 0] }, MOLA); respira(); };
+  try { ouvido = escuta({ pausa, aoAbrir: abriu, aoEsperar: contagem, aoOuvir: palavras, aoFim: t => { terminaOuvir(); t ? resolve(t, true) : sair(); }, aoErro: (m, denovo) => { terminaOuvir(); if (denovo) sair(); else escreve(); aviso(m); }, aoSurdo: () => { terminaOuvir(); toque([30, 60, 30]); escreve('', true); } }); } catch { terminaOuvir(); return escreve(); }
   falar.setAttribute('aria-label', 'Terminar de falar'); if (mic) setTimeout(() => { if (!app.classList.contains('aberto') && ouvido) anima(mic.e, { luz: .12, liga: 0 }, { duration: .2 }); }, 60);
 }
 function respira() { if (!ouvido) return; if (!calmo) pulsa(); setTimeout(respira, 1500); }
-function terminaOuvir() { ouvido = null; contagem(0); bPronto.hidden = true; app.classList.remove('aberto'); falar.setAttribute('aria-label', 'Falar'); if (mic) anima(mic.e, { luz: 0, liga: 0 }, { duration: .3 }); }
+naoOuviu.onclick = () => { ouvido?.cancela(); terminaOuvir(); escreve(); };
+function terminaOuvir() { ouvido = null; naoOuviu.hidden = true; contagem(0); bPronto.hidden = true; app.classList.remove('aberto'); falar.setAttribute('aria-label', 'Falar'); if (mic) anima(mic.e, { luz: 0, liga: 0 }, { duration: .3 }); }
 falar.onclick = () => ouvido ? ouvido.para() : comeca();
 
 /* ===================== escrever e exemplos ===================== */
-function escreve(t = '') { muda('escrita'); campo.value = t; anima(escrita, { opacity: [0, 1], y: [30, 0] }, MOLA); campo.focus({ preventScroll: true }); }
-$('#b-escrever').onclick = () => { trocar = null; escreve(); }; escrita.onsubmit = e => { e.preventDefault(); resolve(campo.value); };
+const botE = $('.bt', escrita), encheE = $('i', botE), tecla = $('#tecla'), travou = $('.travou'); let ditou = 0, contaE = null;
+function escreve(t = '', travado) {
+  limpaVivo(); clearTimeout(ditou); paraE(); muda('escrita'); campo.value = t; travou.hidden = !travado; if (t) poeFichas(entende(t).itens, caixaE); anima(escrita, { opacity: [0, 1], y: [30, 0] }, MOLA); campo.focus({ preventScroll: true });
+}
+const paraE = () => { contaE?.stop?.(); contaE = null; anima(encheE, { scaleX: 0 }, { duration: .1 }); };
+// vai mostrando o que entendeu. Falou pelo teclado (chega em pedaços, não letra por letra)? Depois do silêncio, resolve sozinho
+campo.oninput = e => {
+  clearTimeout(ditou); paraE(); const t = campo.value, r = entende(t); rVivo = r; poeFichas(t.trim().length > 3 ? r.itens : [], caixaE);
+  if (!/paste|drop|delete|history/i.test(e.inputType || '') && (/dictation/i.test(e.inputType || '') || (e.data || '').trim().length > 3) && r.itens.length) ditou = setTimeout(() => { contaE = anima(encheE, { scaleX: [0, 1] }, { duration: 1.3, ease: 'linear' }); ditou = setTimeout(() => { if (vista === 'escrita' && campo.value === t) resolve(t, true); }, 1300); }, pausa(t) + 300);
+};
+// com o teclado aberto sobra meia tela: fica só o que importa
+window.visualViewport?.addEventListener('resize', () => app.classList.toggle('com-teclado', visualViewport.height < innerHeight * .78));
+tecla.onclick = () => { campo.focus(); anima($('.m', tecla), { scale: [1, 1.35, 1] }, PULO); };
+$('#b-escrever').onclick = () => { trocar = null; escreve(); }; escrita.onsubmit = e => { e.preventDefault(); resolve(campo.value, true); };
 campo.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) resolve(campo.value); };
 dito.onclick = () => dito.classList.toggle('toda');
 $('#corrigir').onclick = () => { trocar = cad.lote; escreve(ultima); };
@@ -114,7 +130,7 @@ setInterval(() => {
 function marca(onde, r, cheio) { onde.replaceChildren(); let p = 0; for (const x of [...r.itens].sort((a, b) => a.i - b.i)) { if (x.i < p) continue; if (x.i > p) onde.append(r.texto.slice(p, x.i)); onde.append(el('mark', cheio ? { style: { '--m': '100%' } } : {}, r.texto.slice(x.i, x.f))); p = x.f; } onde.append(r.texto.slice(p)); }
 async function resolve(t, jaVivo) {
   t = (t || '').trim(); if (!t) { campo.focus(); return aviso('Fale ou escreva o que você precisa resolver.'); }
-  campo.blur(); const r = entende(t); if (!r.itens.length) { escreve(t); return aviso('Não achei nada pra fazer aí. Tente assim: comprar pão, avisar o João que vou atrasar.'); }
+  clearTimeout(ditou); paraE(); campo.blur(); const r = entende(t); if (!r.itens.length) { escreve(t); return aviso('Não achei nada pra fazer aí. Tente assim: comprar pão, avisar o João que vou atrasar.'); }
   // falando, as etiquetas já estão prontas: é só levantar voo. Escrito, entende agora, de uma vez
   toque([10, 60, 10]); if (!jaVivo || fichas.length !== r.itens.length) { limpaVivo(); vivo.dataset.dica = ''; muda('ouvindo'); palavras(r.texto); await espera(520 + r.itens.length * 60); if (vista !== 'ouvindo') return; }
   const de = fichas.map(f => f.getBoundingClientRect()); ultima = r.texto; cad.guardaNovos(r.itens, trocar); trocar = null;

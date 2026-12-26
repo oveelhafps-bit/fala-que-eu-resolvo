@@ -43,14 +43,16 @@
     <button id="exemplo"><small>Toque pra ver um exemplo</small><span></span></button>
   </div>
 
-  <div id="ouvindo" hidden><div class="fichas" role="status" aria-live="polite" aria-label="O que já entendi"></div><p class="vivo"></p></div>
+  <div id="ouvindo" hidden><div class="fichas" role="status" aria-live="polite" aria-label="O que já entendi"></div><p class="vivo"></p><button type="button" class="link" id="nao-ouviu" hidden>Não apareceu? Falar pelo teclado</button></div>
   <button type="button" id="pronto" hidden><i aria-hidden="true"></i><span>Pronto</span></button>
 
   <form id="escrita" hidden>
     <label for="campo">O que você precisa resolver?</label>
+    <p class="travou" hidden>O iPhone travou o microfone do site. É um defeito do iOS 27, a Apple já está arrumando. <b>Pelo teclado funciona igual.</b></p>
     <textarea id="campo" rows="5" placeholder="Ex.: avisar o Carlos que vou atrasar, comprar ração, boleto vence sexta"></textarea>
-    <button class="bt escuro" type="submit">Resolver</button>
-    <p class="dica">Toque no microfone do teclado pra falar em vez de digitar.</p>
+    <div class="fichas" id="fichas-e"></div>
+    <button class="bt escuro" type="submit"><i aria-hidden="true"></i><span>Resolver</span></button>
+    <button type="button" id="tecla"><span class="fileira" aria-hidden="true"><i data-ic="teclado"></i><i class="barra">espaço</i><i class="m" data-ic="mic"></i></span><span>Toque no microfone do teclado e fale</span></button>
   </form>
 
   <div id="lista" hidden>
