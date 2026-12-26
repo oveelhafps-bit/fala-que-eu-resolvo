@@ -1,7 +1,7 @@
 {
  "avisa a minha mulher que eu vou chegar mais tarde hoje e pega o pão na volta": [
-  "mensagem | Mensagem pra minha mulher | Oi! Passando pra avisar que eu vou chegar mais tarde.",
-  "tarefa | Pegar o pão na volta | 26/12"
+  "mensagem | Mensagem pra minha mulher | Oi! Passando pra avisar que eu vou chegar mais tarde hoje.",
+  "tarefa | Pegar o pão na volta"
  ],
  "cobrar a Ana da pizza de ontem que deu 38 reais": [
   "mensagem | Mensagem pra Ana | Oi, Ana! Tudo bem? Passando pra lembrar dos R$ 38 da pizza de ontem. Consegue acertar hoje?"
@@ -238,8 +238,7 @@
   "tarefa | Passar na padaria"
  ],
  "passar no banco sacar 300 reais": [
-  "tarefa | Passar no banco",
-  "tarefa | Sacar 300 reais"
+  "tarefa | Passar no banco sacar 300 reais"
  ],
  "desmarcar a consulta de terça com o doutor Renato": [
   "mensagem | Mensagem pro Dr. Renato | Oi, Dr. Renato! Tudo bem? Vou precisar desmarcar a consulta de terça. Desculpa o transtorno!"
@@ -272,5 +271,311 @@
  "comprar": [],
  "quero emagrecer": [
   "tarefa | Quero emagrecer"
+ ],
+ "avisa a Ana que chego às 8 comprar café e pão de forma e ligar pra minha mãe amanhã conta de luz vence dia 10": [
+  "mensagem | Mensagem pra Ana | Oi, Ana! Passando pra avisar que chego às 8.",
+  "compra | Comprar 2 coisas | Café+Pão de forma",
+  "ligar | Ligar pra minha mãe | 27/12",
+  "conta | Conta de luz | 10/01"
+ ],
+ "avisar o Carlos que vou atrasar comprar ração e pagar o boleto sexta": [
+  "mensagem | Mensagem pro Carlos | Oi, Carlos! Passando pra avisar que vou atrasar.",
+  "compra | Comprar ração | Ração",
+  "conta | Boleto | 01/01"
+ ],
+ "comprar arroz feijão macarrão e óleo ligar pro João sobre o orçamento": [
+  "compra | Comprar 4 coisas | Arroz+Feijão+Macarrão+Óleo",
+  "ligar | Ligar pro João | Sobre o orçamento"
+ ],
+ "preciso ligar pro dentista e marcar consulta pra quinta às 3 da tarde": [
+  "ligar | Ligar pro dentista",
+  "agenda | Consulta | 31/12 15h"
+ ],
+ "manda mensagem pra Paula dizendo que amanhã eu não posso ir": [
+  "mensagem | Mensagem pra Paula | Oi, Paula! Amanhã eu não posso ir."
+ ],
+ "lembrar de tirar o lixo hoje à noite e levar o carro na oficina amanhã cedo": [
+  "tarefa | Tirar o lixo | 26/12 noite",
+  "tarefa | Levar o carro na oficina | 27/12 manha"
+ ],
+ "fala pro Marcos trazer o carregador e compra gelo e carvão": [
+  "mensagem | Mensagem pro Marcos | Oi, Marcos! Tudo bem? Você consegue trazer o carregador?",
+  "compra | Comprar 2 coisas | Gelo+Carvão"
+ ],
+ "tenho dentista segunda às 10 e reunião terça às 14": [
+  "agenda | Dentista | 28/12 10h",
+  "agenda | Reunião | 29/12 14h"
+ ],
+ "pagar o cartão dia 5 pagar o aluguel dia 10 e a internet dia 15": [
+  "conta | Cartão | 05/01",
+  "conta | Aluguel | 10/01",
+  "conta | Internet | 15/01"
+ ],
+ "avisa minha esposa que vou demorar compra leite ovos e queijo no mercado": [
+  "mensagem | Mensagem pra minha esposa | Oi! Passando pra avisar que vou demorar.",
+  "compra | Comprar 3 coisas | Leite+Ovos+Queijo | mercado"
+ ],
+ "pergunta pro Lucas se ele vem no churrasco sábado": [
+  "mensagem | Mensagem pro Lucas | Oi, Lucas! Tudo bem? Você vem no churrasco sábado?"
+ ],
+ "cobrar o Pedro dos 200 reais que ele me deve": [
+  "mensagem | Mensagem pro Pedro | Oi, Pedro! Tudo bem? Passando pra lembrar dos R$ 200 que ficaram pendentes. Consegue acertar hoje?"
+ ],
+ "ligar pro banco amanhã de manhã ver o negócio do cartão": [
+  "ligar | Ligar pro banco | 27/12 manha | Ver o negócio do cartão"
+ ],
+ "comprar fralda e leite em pó passar na farmácia pegar o remédio da minha mãe": [
+  "compra | Comprar 2 coisas | Fralda+Leite em pó",
+  "tarefa | Passar na farmácia pegar o remédio da minha mãe"
+ ],
+ "avisar o pessoal do trabalho que segunda não vou marcar médico pra terça": [
+  "mensagem | Mensagem pro pessoal do trabalho | Oi, pessoal! Passando pra avisar que segunda não vou.",
+  "agenda | Marcar médico | 29/12"
+ ],
+ "buscar as crianças na escola às 5 e meia comprar pão na volta": [
+  "tarefa | Buscar as crianças na escola | 26/12 17h30",
+  "compra | Comprar pão na volta | Pão na volta"
+ ],
+ "desmarcar a reunião com o Rafael remarcar pra quarta às 9": [
+  "mensagem | Mensagem pro Rafael | Oi, Rafael! Tudo bem? Vou precisar desmarcar a reunião. Desculpa o transtorno!",
+  "tarefa | Remarcar com Rafael | 30/12 9h"
+ ],
+ "mandar o contrato pro Eduardo até sexta pagar o contador": [
+  "tarefa | Mandar o contrato pro Eduardo | 01/01",
+  "conta | Pagar contador"
+ ],
+ "hoje tenho que lavar o carro trocar a lâmpada da sala e responder o email do Bruno": [
+  "tarefa | Lavar o carro | 26/12",
+  "tarefa | Trocar a lâmpada da sala",
+  "tarefa | Responder o email do Bruno"
+ ],
+ "acabou o café acabou o açúcar comprar também papel higiênico": [
+  "compra | Comprar 3 coisas | Café+Açúcar+Papel higiênico"
+ ],
+ "aniversário da Júlia sábado comprar presente": [
+  "agenda | Aniversário da Júlia | 02/01",
+  "compra | Comprar presente | Presente"
+ ],
+ "levar o cachorro no veterinário quinta às 4 da tarde e comprar ração": [
+  "tarefa | Levar o cachorro no veterinário | 31/12 16h",
+  "compra | Comprar ração | Ração"
+ ],
+ "fazer um pix de 150 reais pra Marina e avisar ela que mandei": [
+  "conta | Pix pra Marina | 150",
+  "mensagem | Mensagem pra Marina | Oi, Marina! Passando pra avisar que mandei."
+ ],
+ "não esquecer de renovar a carteira de motorista até dia 20": [
+  "tarefa | Renovar a carteira de motorista | 20/01"
+ ],
+ "liga pra minha irmã e pergunta se ela quer carona domingo": [
+  "ligar | Ligar pra minha irmã | Se ela quer carona domingo"
+ ],
+ "avisa o síndico que a luz do corredor queimou e que o portão tá fazendo barulho": [
+  "mensagem | Mensagem pro síndico | Oi! Passando pra avisar que a luz do corredor queimou e que o portão tá fazendo barulho."
+ ],
+ "pedir pizza pra janta e avisar a Carol que vou chegar às 9": [
+  "tarefa | Pedir pizza pra janta",
+  "mensagem | Mensagem pra Carol | Oi, Carol! Passando pra avisar que vou chegar às 9."
+ ],
+ "consulta com a doutora Paula dia 12 às 8 e meia": [
+  "agenda | Consulta com a doutora Paula | 12/01 8h30"
+ ],
+ "amanhã às 7 academia depois passar no cartório pegar o documento": [
+  "tarefa | Academia | 27/12 7h",
+  "tarefa | Passar no cartório pegar o documento"
+ ],
+ "pedir desculpa pro meu irmão que esqueci do aniversário dele": [
+  "mensagem | Mensagem pro meu irmão | Oi, irmão! Desculpa, esqueci do aniversário dele."
+ ],
+ "diz pra Fernanda que o relatório tá pronto e que mando amanhã cedo": [
+  "mensagem | Mensagem pra Fernanda | Oi, Fernanda! O relatório tá pronto e mando amanhã cedo."
+ ],
+ "comprar 2 quilos de carne moída 1 pacote de arroz e 6 cervejas": [
+  "compra | Comprar 3 coisas | 2 quilos Carne moída+1 pacote Arroz+6 Cervejas"
+ ],
+ "agendar revisão do carro semana que vem": [
+  "agenda | Revisão do carro | 28/12"
+ ],
+ "o boleto da faculdade vence dia 8 é 890 reais": [
+  "conta | Boleto da faculdade | 08/01 | 890"
+ ],
+ "IPTU vence amanhã": [
+  "conta | IPTU | 27/12"
+ ],
+ "mãe pediu pra levar o bolo no domingo": [
+  "tarefa | Mãe pediu pra levar o bolo | 27/12"
+ ],
+ "preciso cortar o cabelo antes do casamento da Lívia que é dia 17": [
+  "tarefa | Cortar o cabelo antes do casamento da Lívia | 17/01"
+ ],
+ "confirmar com o Roberto o almoço de quinta": [
+  "mensagem | Mensagem pro Roberto | Oi, Roberto! Tudo certo com o almoço de quinta?"
+ ],
+ "chamar o encanador pra ver o vazamento do banheiro": [
+  "mensagem | Mensagem pro encanador | Oi! Tudo bem? Você consegue vir ver o vazamento do banheiro?"
+ ],
+ "parabenizar a Sofia pelo aniversário hoje": [
+  "mensagem | Mensagem pra Sofia | Oi, Sofia! Parabéns pelo aniversário hoje! Muita saúde e tudo de bom pra você."
+ ],
+ "estudar pra prova de sexta e imprimir o trabalho do Miguel": [
+  "tarefa | Estudar pra prova | 01/01",
+  "tarefa | Imprimir o trabalho do Miguel"
+ ],
+ "mandar mensagem pro proprietário perguntando se posso pagar dia 10": [
+  "mensagem | Mensagem pro proprietário | Oi! Tudo bem? Posso pagar dia 10?"
+ ],
+ "comprar tinta branca e rolo no material de construção amanhã": [
+  "compra | Comprar 2 coisas | 27/12 | Tinta branca+Rolo | material de construção"
+ ],
+ "ver com o Tiago se ele consegue o ingresso": [
+  "tarefa | Ver com o Tiago se ele consegue o ingresso"
+ ],
+ "me lembra de tomar o remédio às 10 da noite": [
+  "tarefa | Tomar o remédio | 26/12 22h"
+ ],
+ "jantar com a Bia sexta às 8 reservar mesa no italiano": [
+  "agenda | Jantar com a Bia | 01/01 20h",
+  "tarefa | Reservar mesa no italiano"
+ ],
+ "avisar o cliente que o projeto atrasa 2 dias e mandar a nota fiscal": [
+  "mensagem | Mensagem pro cliente | Oi! Passando pra avisar que o projeto atrasa 2 dias.",
+  "tarefa | Mandar a nota fiscal"
+ ],
+ "comprar banana maçã laranja tomate cebola e alface": [
+  "compra | Comprar 6 coisas | Banana+Maçã+Laranja+Tomate+Cebola+Alface"
+ ],
+ "ligar pra operadora cancelar o plano do celular": [
+  "ligar | Ligar pra operadora | Cancelar o plano do celular"
+ ],
+ "tirar a roupa da máquina daqui a 40 minutos": [
+  "tarefa | Tirar a roupa da máquina | 26/12 14h40"
+ ],
+ "avisar a escola que o Pedro vai faltar amanhã e comprar o remédio dele": [
+  "mensagem | Mensagem pra escola | Oi! Passando pra avisar que o Pedro vai faltar amanhã.",
+  "compra | Comprar remédio dele | Remédio dele"
+ ],
+ "oi preciso que você avise o Marcelo que a entrega chegou e que ele pode vir buscar depois das 2": [
+  "mensagem | Mensagem pro Marcelo | Oi, Marcelo! Passando pra avisar que a entrega chegou e que você pode vir buscar depois das 2."
+ ],
+ "então amanhã eu tenho que ir no banco pagar a conta de água e depois comprar um presente pro meu pai": [
+  "tarefa | Ir no banco | 27/12",
+  "conta | Conta de água",
+  "compra | Comprar presente pro meu pai | Presente pro meu pai"
+ ],
+ "marcar com a manicure sexta às 10 e avisar a Bruna que não vou almoçar": [
+  "agenda | Compromisso com a manicure | 01/01 10h",
+  "mensagem | Mensagem pra Bruna | Oi, Bruna! Passando pra avisar que não vou almoçar."
+ ],
+ "lembrar de ligar pro pediatra comprar dipirona e fralda tamanho g": [
+  "ligar | Ligar pro Pediatra",
+  "compra | Comprar 2 coisas | Dipirona+Fralda tamanho g"
+ ],
+ "a gente precisa comprar cerveja carvão e pão de alho pro churrasco de domingo": [
+  "compra | Comprar 3 coisas | 27/12 | pro churrasco | Cerveja+Carvão+Pão de alho"
+ ],
+ "manda um zap pro grupo da família falando que o almoço é aqui em casa domingo meio dia": [
+  "mensagem | Mensagem pro grupo da família | Oi, pessoal! O almoço é aqui em casa domingo meio dia."
+ ],
+ "preciso devolver a furadeira do meu cunhado e pegar minha escada com ele": [
+  "tarefa | Devolver a furadeira do meu cunhado",
+  "tarefa | Pegar minha escada com ele"
+ ],
+ "tenho que mandar o orçamento pro seu Antônio hoje sem falta": [
+  "mensagem | Mensagem pro seu Antônio | 26/12 | Oi, Seu Antônio! Segue o orçamento:"
+ ],
+ "liga pro Zé e fala que o carro tá pronto": [
+  "ligar | Ligar pro Zé | O carro tá pronto"
+ ],
+ "comprar uma lâmpada pilha e fita isolante na ferragem": [
+  "compra | Comprar 3 coisas | Lâmpada+Pilha+Fita isolante | ferragem"
+ ],
+ "pagar 350 pro pintor na sexta e comprar mais tinta": [
+  "conta | Pagar pro pintor | 01/01 | 350",
+  "compra | Comprar tinta | Tinta"
+ ],
+ "avisar a Débora que transferi o dinheiro e pedir o comprovante do mês passado pra ela": [
+  "mensagem | Mensagem pra Débora | Oi, Débora! Passando pra avisar que transferi o dinheiro.",
+  "mensagem | Mensagem pra Débora | Oi, Débora! Tudo bem? Você consegue me mandar o comprovante do mês passado?"
+ ],
+ "quarta feira às 15 horas reunião com o contador levar os documentos da empresa": [
+  "agenda | Reunião com o contador | 30/12 15h",
+  "tarefa | Levar os documentos da empresa"
+ ],
+ "dar banho no cachorro cortar a grama e limpar a piscina no sábado": [
+  "tarefa | Dar banho no cachorro",
+  "tarefa | Cortar a grama",
+  "tarefa | Limpar a piscina | 02/01"
+ ],
+ "cancelar a assinatura da academia e pedir reembolso": [
+  "tarefa | Cancelar a assinatura da academia",
+  "tarefa | Pedir reembolso"
+ ],
+ "perguntar pra Letícia quanto ficou o bolo e avisar que vou buscar às 5": [
+  "mensagem | Mensagem pra Letícia | Oi, Letícia! Tudo bem? Quanto ficou o bolo? Vou buscar às 5."
+ ],
+ "colocar gasolina passar no correio e buscar a encomenda": [
+  "tarefa | Colocar gasolina",
+  "tarefa | Passar no correio",
+  "tarefa | Buscar a encomenda"
+ ],
+ "comprar passagem pra Curitiba dia 15 reservar hotel e avisar o Fábio": [
+  "compra | Comprar passagem pra Curitiba | 15/01 | Passagem pra Curitiba",
+  "tarefa | Reservar hotel",
+  "mensagem | Mensagem pro Fábio | Oi, Fábio! Tudo bem?"
+ ],
+ "dizer pro meu chefe que terminei o relatório e pedir folga na sexta": [
+  "mensagem | Mensagem pro meu chefe | Oi, chefe! Terminei o relatório.",
+  "tarefa | Pedir folga | 01/01"
+ ],
+ "trocar o presente da Lara que ficou pequeno": [
+  "tarefa | Trocar o presente da Lara que ficou pequeno"
+ ],
+ "desejar feliz aniversário pra tia Neusa hoje": [
+  "mensagem | Mensagem pra tia Neusa | 26/12 | Oi, Tia Neusa! Feliz aniversário!"
+ ],
+ "remédio da pressão acabou comprar amanhã": [
+  "compra | Comprar remédio da pressão | 27/12 | Remédio da pressão"
+ ],
+ "mandar parabéns pro Diego que passou no concurso": [
+  "mensagem | Mensagem pro Diego | Oi, Diego! Parabéns! Fiquei sabendo que você passou no concurso."
+ ],
+ "ver o preço da passagem conversar com a Rita sobre a viagem e renovar o passaporte": [
+  "tarefa | Ver o preço da passagem",
+  "tarefa | Conversar com a Rita sobre a viagem",
+  "tarefa | Renovar o passaporte"
+ ],
+ "chama o Renan pra jogar bola quinta às 8 da noite": [
+  "mensagem | Mensagem pro Renan | Oi, Renan! Tudo bem? Bora jogar bola quinta às 8 da noite?"
+ ],
+ "avisar o pessoal do trabalho que hoje eu não vou conseguir ir comprar arroz feijão macarrão e detergente pagar a conta de luz": [
+  "mensagem | Mensagem pro pessoal do trabalho | Oi, pessoal! Passando pra avisar que hoje eu não vou conseguir ir.",
+  "compra | Comprar 4 coisas | Arroz+Feijão+Macarrão+Detergente",
+  "conta | Conta de luz"
+ ],
+ "avisa a Ana que não vou conseguir ir comprar o bolo": [
+  "mensagem | Mensagem pra Ana | Oi, Ana! Passando pra avisar que não vou conseguir ir comprar o bolo."
+ ],
+ "tenho que ir comprar ração pro cachorro e ir no banco amanhã": [
+  "compra | Comprar ração pro cachorro | Ração pro cachorro",
+  "tarefa | Ir no banco | 27/12"
+ ],
+ "avisa a Ana que eu não vou poder ir buscar o bolo": [
+  "mensagem | Mensagem pra Ana | Oi, Ana! Passando pra avisar que eu não vou poder ir buscar o bolo."
+ ],
+ "amanhã ir pagar o condomínio e ir ligar pro João": [
+  "conta | Condomínio | 27/12",
+  "ligar | Ligar pro João"
+ ],
+ "ir no shopping trocar a blusa amanhã às 4 lavar o carro": [
+  "tarefa | Ir no shopping trocar a blusa | 27/12 16h",
+  "tarefa | Lavar o carro"
+ ],
+ "ir no banco e pegar o carro na oficina": [
+  "tarefa | Ir no banco",
+  "tarefa | Pegar o carro na oficina"
+ ],
+ "avisa a Ana que amanhã não vou conseguir ir, comprar pão": [
+  "mensagem | Mensagem pra Ana | Oi, Ana! Passando pra avisar que amanhã não vou conseguir ir.",
+  "compra | Comprar pão | Pão"
  ]
 }

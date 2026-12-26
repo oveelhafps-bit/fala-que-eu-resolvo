@@ -1,6 +1,6 @@
 // Fala que eu resolvo: do microfone ao caderno.
 import { $, $$, el, ic, poeIcones, anima, depois, calmo, espera, stagger, MOLA, PULO, SAI, toque, aviso, instalar } from './ui.js';
-import { entende } from './motor.js';
+import { entende, limpo, reais } from './motor.js';
 import { escuta, temVoz } from './ouvido.js';
 import * as cad from './caderno.js';
 
@@ -8,7 +8,7 @@ poeIcones(); instalar('Fala que eu resolvo'); cad.carrega();
 const app = $('#app'), html = document.documentElement, inicio = $('#inicio'), telaOuve = $('#ouvindo'), vivo = $('.vivo'), escrita = $('#escrita'), campo = $('#campo'), lista = $('#lista'), chapa = $('.chapa'), cabeca = $('.cabeca'), lt = $('#lt'), dito = $('.dito'), falar = $('#falar'), rotulo = $('#rotulo'), ondas = $$('.onda'), bCad = $('#b-caderno');
 const largo = () => innerWidth >= 900;
 const EXEMPLOS = ['Avisa a Ana que chego às 8, comprar café e pão de forma, conta de luz vence dia 10', 'Dentista terça às 3 da tarde, cobrar o Marcos dos 150 reais e trocar o óleo do carro', 'Pedir desculpa pro João que não vou no churrasco sábado e ligar pra minha mãe amanhã'];
-let vista = 'inicio', ouvido = null, ultima = '', trocar = null, mic = null;
+let vista = 'inicio', ouvido = null, fichas = [], rVivo = null, ultima = '', trocar = null, mic = null;
 
 /* ===================== microfone 3D ===================== */
 // raio e centro da cabeça do microfone em cada vista, em pixels
@@ -48,7 +48,7 @@ function muda(v) {
   else depois(anima(sai, { opacity: 0, y: -24 }, SAI), () => { if (TELAS[vista] !== sai) sai.hidden = true; });
   entra.hidden = false; if (v === 'ouvindo' || v === 'escrita') anima(entra, { opacity: 1, y: 0 }, { duration: 0 }); anima(rotulo, { opacity: v === 'inicio' ? 1 : 0 }, SAI); $('.n', bCad).textContent = v === 'lista' ? 'Início' : 'Caderno'; $('[data-ic]', bCad).replaceChildren(...ic(v === 'lista' ? 'casa' : 'caderno').childNodes);
   if (v === 'lista') { anima(lista, { opacity: 1, y: 0 }, { duration: 0 }); anima(chapa, { y: ['70vh', '0vh'] }, { type: 'spring', stiffness: 210, damping: 27 }); anima(cabeca, { opacity: [0, 1] }, { duration: .3, delay: .1 }); anima(lt, { fontStretch: ['62%', '122%'] }, { type: 'spring', stiffness: 140, damping: 15, delay: .12 }); }
-  if (v === 'inicio') { anima(inicio, { opacity: [0, 1] }, { duration: .25 }); anima([...inicio.children], { y: [34, 0] }, { ...MOLA, delay: stagger(.05) }); contaInicio(); }
+  if (v === 'inicio') { anima(inicio, { y: 0 }, { duration: 0 }); anima(inicio, { opacity: [0, 1] }, { duration: .25 }); anima([...inicio.children], { y: [34, 0] }, { ...MOLA, delay: stagger(.05) }); contaInicio(); }
   vai(v);
 }
 function volta() { ouvido?.cancela(); terminaOuvir(); trocar = null; muda('inicio'); falar.focus({ preventScroll: true }); }
@@ -58,49 +58,73 @@ $('#fechar').onclick = sair;
 addEventListener('keydown', e => { if (e.key === 'Escape' && vista !== 'inicio') sair(); });
 
 /* ===================== ouvir ===================== */
+const caixaF = $('.fichas'), bPronto = $('#pronto'), enche = $('#pronto i');
+const ICONE = { mensagem: 'zap', ligar: 'tel', compra: 'sacola', conta: 'boleto', agenda: 'agenda', tarefa: 'tarefa' };
+const curto = it => { const q = cad.quandoTxt(it); if (it.tipo === 'compra') { const l = it.lista.map(x => x.nome); return l.slice(0, 3).join(', ') + (l.length > 3 ? ` e mais ${l.length - 3}` : ''); } return it.titulo + (it.valor ? ', ' + reais(it.valor) : '') + (q ? ', ' + q : ''); };
+// vai entendendo enquanto a pessoa fala: cada pedido vira uma etiqueta na hora
+function entendeJa(t) {
+  rVivo = entende(t); const I = rVivo.itens; while (fichas.length > I.length) { const f = fichas.pop(); depois(anima(f, { opacity: 0, scale: .8 }, SAI), () => f.remove()); }
+  I.forEach((it, k) => {
+    const txt = curto(it); let f = fichas[k];
+    if (!f) { f = el('span.ficha', { 'data-tipo': it.tipo }, el('b', {}, ic(ICONE[it.tipo])), el('span', {}, txt)); fichas.push(f); caixaF.append(f); anima(f, { opacity: [0, 1], y: [46, 0], scale: [.7, 1], rotate: [k % 2 ? 5 : -5, 0] }, { ...PULO, opacity: { duration: .12 } }); toque(8); if (mic) anima(mic.e, { bate: [1, 0] }, { duration: .4 }); }
+    else if (f.lastChild.textContent !== txt) { if (f.dataset.tipo !== it.tipo) { f.dataset.tipo = it.tipo; f.firstChild.replaceChildren(ic(ICONE[it.tipo])); } f.lastChild.textContent = txt; anima(f, { scale: [1.05, 1] }, PULO); }
+  });
+  caixaF.scrollTop = 9e9; caixaF.classList.toggle('cheia', caixaF.scrollHeight > caixaF.clientHeight + 4); let p = 0, ant = -1, antes = null; for (const s of vivo.children) { // cada pedido ganha um tom, com começo e fim redondos
+    const k = I.findIndex(x => p >= x.i && p < x.f), c = k < 0 ? '' : 'ok t' + k % 2 + (k !== ant ? ' ini' : ''); if (antes && k !== ant) antes.classList.add('fim'); if (s.className !== c) s.className = c; ant = k; antes = k < 0 ? null : s; p += (s.dataset.p || '').length + 1;
+  } antes?.classList.add('fim');
+}
+const limpaVivo = () => { vivo.classList.remove('cheia'); caixaF.classList.remove('cheia'); vivo.replaceChildren(); caixaF.replaceChildren(); fichas = []; rVivo = null; vivo.style.fontSize = ''; };
+// quanto silêncio fecha a escuta: pouco quando a frase já está inteira, mais quando ela parou no meio
+const NO_MEIO = /(?:^|\s)(?:e|de|da|do|das|dos|que|pra|pro|para|com|o|a|os|as|um|uma|no|na|em|por|ate|as|ao|meu|minha|mais|tambem|ai|depois|dia|sobre|se|ou|mas|porque|eu|hum|eh|ah|tipo|entao|preciso|tenho|vou|quero|comprar|avisar|ligar|pagar|mandar|falar|marcar)$/;
+const pausa = t => { const u = rVivo?.itens.at(-1); return NO_MEIO.test(limpo(t)) ? 2600 : !u ? 2300 : u.tipo === 'mensagem' && /Tudo bem\?$/.test(u.textos.normal) ? 2400 : /^(agenda|conta)$/.test(u.tipo) && !u.data ? 2100 : u.tipo === 'compra' ? 1800 : 1400; }; // lista de compras tem pausa entre um item e outro; médico e conta costumam vir com o dia depois
+let enchendo = null; const contagem = ms => { enchendo?.stop?.(); enchendo = null; if (ms) enchendo = anima(enche, { scaleX: [0, 1] }, { duration: ms / 1000, ease: 'linear' }); else anima(enche, { scaleX: 0 }, { duration: .12 }); };
+bPronto.onclick = () => { toque(15); contagem(0); ouvido?.para(); };
 function palavras(t) {
   const n = t.split(/\s+/).filter(Boolean), c = vivo.children; let i = 0; while (i < n.length && c[i] && c[i].dataset.p === n[i]) i++; while (c.length > i) c[c.length - 1].remove();
   const novas = []; for (; i < n.length; i++) { const s = el('span', { 'data-p': n[i] }, n[i] + ' '); vivo.append(s); novas.push(s); }
-  tamanho(t); vivo.scrollTop = 9e9; if (novas.length) { anima(novas, { opacity: [0, 1], y: [22, 0], scaleX: [.55, 1] }, { ...PULO, delay: stagger(.04) }); pulsa(); }
+  tamanho(t); entendeJa(t); vivo.scrollTop = 9e9; vivo.classList.toggle('cheia', vivo.scrollHeight > vivo.clientHeight + 4); if (novas.length) { anima(novas, { opacity: [0, 1], y: [22, 0], scaleX: [.55, 1] }, { ...PULO, delay: stagger(.04) }); pulsa(); }
 }
-const tamanho = t => { const k = t.length > 260 ? .56 : t.length > 150 ? .68 : t.length > 70 ? .84 : 1; vivo.style.fontSize = k === 1 ? '' : (largo() ? 58 : 38) * k + 'px'; };
+const tamanho = t => { const k = t.length > 260 ? .54 : t.length > 150 ? .64 : t.length > 70 ? .78 : 1; vivo.style.fontSize = k === 1 ? '' : (largo() ? 52 : 34) * k + 'px'; };
 function comeca() {
   toque(20); if (!temVoz()) { escreve(); aviso('Toque no microfone do teclado e fale. Depois, toque em Resolver.'); return; }
-  vivo.replaceChildren(); vivo.style.fontSize = ''; vivo.dataset.dica = 'Pode falar. Embolado mesmo.'; muda('ouvindo');
-  try { ouvido = escuta({ aoOuvir: palavras, aoFim: t => { terminaOuvir(); t ? resolve(t) : sair(); }, aoErro: (m, denovo) => { terminaOuvir(); if (denovo) sair(); else escreve(); aviso(m); } }); } catch { terminaOuvir(); return escreve(); }
-  falar.setAttribute('aria-label', 'Terminar de falar'); respira();
+  limpaVivo(); vivo.dataset.dica = 'Abrindo o microfone…'; muda('ouvindo'); app.classList.remove('aberto');
+  const abriu = () => { vivo.dataset.dica = 'Pode falar. Embolado mesmo.'; app.classList.add('aberto'); toque([12, 40, 12]); if (mic) anima(mic.e, { luz: .9, liga: 1 }, { duration: .2 }); if (!vivo.children.length) anima(vivo, { scale: [.94, 1], opacity: [.4, 1] }, PULO); bPronto.hidden = false; contagem(0); anima(bPronto, { opacity: [0, 1], y: [40, 0] }, MOLA); respira(); };
+  try { ouvido = escuta({ pausa, aoAbrir: abriu, aoEsperar: contagem, aoOuvir: palavras, aoFim: t => { terminaOuvir(); t ? resolve(t, true) : sair(); }, aoErro: (m, denovo) => { terminaOuvir(); if (denovo) sair(); else escreve(); aviso(m); } }); } catch { terminaOuvir(); return escreve(); }
+  falar.setAttribute('aria-label', 'Terminar de falar'); if (mic) setTimeout(() => { if (!app.classList.contains('aberto') && ouvido) anima(mic.e, { luz: .12, liga: 0 }, { duration: .2 }); }, 60);
 }
 function respira() { if (!ouvido) return; if (!calmo) pulsa(); setTimeout(respira, 1500); }
-function terminaOuvir() { ouvido = null; falar.setAttribute('aria-label', 'Falar'); if (mic) anima(mic.e, { luz: 0, liga: 0 }, { duration: .3 }); }
+function terminaOuvir() { ouvido = null; contagem(0); bPronto.hidden = true; app.classList.remove('aberto'); falar.setAttribute('aria-label', 'Falar'); if (mic) anima(mic.e, { luz: 0, liga: 0 }, { duration: .3 }); }
 falar.onclick = () => ouvido ? ouvido.para() : comeca();
 
 /* ===================== escrever e exemplos ===================== */
 function escreve(t = '') { muda('escrita'); campo.value = t; anima(escrita, { opacity: [0, 1], y: [30, 0] }, MOLA); campo.focus({ preventScroll: true }); }
 $('#b-escrever').onclick = () => { trocar = null; escreve(); }; escrita.onsubmit = e => { e.preventDefault(); resolve(campo.value); };
 campo.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) resolve(campo.value); };
+dito.onclick = () => dito.classList.toggle('toda');
 $('#corrigir').onclick = () => { trocar = cad.lote; escreve(ultima); };
-async function digita(t) { vivo.replaceChildren(); vivo.dataset.dica = ''; muda('ouvindo'); await espera(260); let s = ''; for (const w of t.split(' ')) { if (vista !== 'ouvindo') return; s += (s ? ' ' : '') + w; palavras(s); await espera(84); } await espera(300); if (vista === 'ouvindo') resolve(t); }
+async function digita(t) { limpaVivo(); vivo.dataset.dica = ''; muda('ouvindo'); await espera(260); let s = ''; for (const w of t.split(' ')) { if (vista !== 'ouvindo') return; s += (s ? ' ' : '') + w; palavras(s); await espera(84); } await espera(420); if (vista === 'ouvindo') resolve(t, true); }
 // o exemplo troca sozinho: um sobe enquanto o outro entra, sem ficar vazio
 const bEx = $('#exemplo'), caixaEx = $('#exemplo > span'); let nEx = 0, tEx = el('span', {}, '“' + EXEMPLOS[0] + '”'); caixaEx.append(tEx); bEx.onclick = () => { toque(); digita(EXEMPLOS[nEx]); };
 setInterval(() => {
   if (calmo || vista !== 'inicio' || document.hidden || scrollY > 200 || bEx.matches(':hover, :focus-visible')) return; nEx = (nEx + 1) % 3; const velho = tEx; tEx = el('span', {}, '“' + EXEMPLOS[nEx] + '”'); caixaEx.append(tEx);
-  depois(anima(velho, { opacity: 0, y: -26 }, { duration: .3, ease: [.4, 0, 1, 1] }), () => velho.remove()); anima(tEx, { opacity: [0, 1], y: [30, 0] }, { ...MOLA, delay: .12 });
+  tEx.style.opacity = 0; depois(anima(velho, { opacity: 0, y: -14 }, { duration: .2, ease: [.4, 0, 1, 1] }), () => { velho.remove(); anima(tEx, { opacity: [0, 1], y: [16, 0] }, MOLA); });
 }, 5600);
 
 /* ===================== separar e deixar pronto ===================== */
 function marca(onde, r, cheio) { onde.replaceChildren(); let p = 0; for (const x of [...r.itens].sort((a, b) => a.i - b.i)) { if (x.i < p) continue; if (x.i > p) onde.append(r.texto.slice(p, x.i)); onde.append(el('mark', cheio ? { style: { '--m': '100%' } } : {}, r.texto.slice(x.i, x.f))); p = x.f; } onde.append(r.texto.slice(p)); }
-async function resolve(t) {
+async function resolve(t, jaVivo) {
   t = (t || '').trim(); if (!t) { campo.focus(); return aviso('Fale ou escreva o que você precisa resolver.'); }
   campo.blur(); const r = entende(t); if (!r.itens.length) { escreve(t); return aviso('Não achei nada pra fazer aí. Tente assim: comprar pão, avisar o João que vou atrasar.'); }
-  muda('ouvindo'); vivo.dataset.dica = ''; tamanho(r.texto); marca(vivo, r); const M = $$('mark', vivo); anima(M, { '--m': ['0%', '100%'] }, { duration: .3, delay: stagger(.1) }); toque([10, 60, 10]); await espera(460 + M.length * 100); if (vista !== 'ouvindo') return;
-  const de = M.map(m => m.getClientRects()[0]); ultima = r.texto; cad.guardaNovos(r.itens, trocar); trocar = null;
-  const n = r.itens.length; lt.textContent = n === 1 ? '1 coisa pronta.' : n + ' coisas prontas.'; marca(dito, r, true); dito.hidden = $('#corrigir').hidden = false; lista.hidden = false; lista.scrollTop = 0; cad.desenha(); cad.aba('resolver');
+  // falando, as etiquetas já estão prontas: é só levantar voo. Escrito, entende agora, de uma vez
+  toque([10, 60, 10]); if (!jaVivo || fichas.length !== r.itens.length) { limpaVivo(); vivo.dataset.dica = ''; muda('ouvindo'); palavras(r.texto); await espera(520 + r.itens.length * 60); if (vista !== 'ouvindo') return; }
+  const de = fichas.map(f => f.getBoundingClientRect()); ultima = r.texto; cad.guardaNovos(r.itens, trocar); trocar = null;
+  const n = r.itens.length; lt.textContent = n === 1 ? '1 coisa pronta.' : n + ' coisas prontas.'; marca(dito, r, true); dito.classList.remove('toda'); dito.hidden = $('#corrigir').hidden = false; lista.hidden = false; lista.scrollTop = 0; cad.desenha(); cad.aba('resolver');
   const cs = cad.novosCartoes(), para = cs.map(c => c.getBoundingClientRect()), H = innerHeight; muda('lista'); if (calmo) return lt.focus?.(); anima(cs, { opacity: 0 }, { duration: 0 });
   de.forEach((a, k) => { // cada pedaço da frase voa e vira a coisa pronta
-    const b = para[k], at = .12 + k * .1; if (!a || !b) { if (cs[k]) anima(cs[k], { opacity: 1 }, { duration: .2, delay: .5 }); return; }
+    const b = para[k], at = .03 + k * .07; if (!a || !b) { if (cs[k]) anima(cs[k], { opacity: 1 }, { duration: .2, delay: .5 }); return; }
     const g = el('div.voa', { style: { left: a.x + 'px', top: a.y + 'px', width: a.width + 'px', height: a.height + 'px' } }); app.append(g);
-    anima(g, { x: b.x - a.x, y: Math.min(b.y, H + 40) - a.y, scaleX: b.width / a.width, scaleY: b.height / a.height, backgroundColor: ['#1c1612', '#ffffff'], borderRadius: ['8px', '3px'] }, { type: 'spring', stiffness: 120, damping: 18, delay: at });
-    setTimeout(() => { g.remove(); anima(cs[k], { opacity: [0, 1], scale: [1.03, 1] }, { ...PULO, opacity: { duration: .12 } }); if (b.y < H) toque(8); anima($$('.entra', cs[k]), { opacity: [0, 1], y: [14, 0] }, { ...MOLA, delay: stagger(.05) }); }, (at + .42) * 1000);
+    anima(g, { x: b.x - a.x, y: Math.min(b.y, H + 40) - a.y, scaleX: b.width / a.width, scaleY: b.height / a.height, backgroundColor: ['#1c1612', '#ffffff'], borderRadius: ['14px', '6px'] }, { type: 'spring', stiffness: 170, damping: 21, delay: at });
+    setTimeout(() => { g.remove(); anima(cs[k], { opacity: [0, 1], scale: [1.03, 1] }, { ...PULO, opacity: { duration: .12 } }); if (b.y < H) toque(8); anima($$('.entra', cs[k]), { opacity: [0, 1], y: [14, 0] }, { ...MOLA, delay: stagger(.05) }); }, (at + .34) * 1000);
   });
 }
 

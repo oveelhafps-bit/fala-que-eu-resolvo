@@ -11,7 +11,7 @@
 .sub { margin-top: 16px; font-size: 18px; line-height: 1.34; font-weight: 500; max-width: 34ch; }
 #exemplo { margin-top: 16px; width: 100%; max-width: 440px; border: 0; background: #ff8a43; border-radius: 16px; padding: 10px 14px 12px; text-align: left; display: grid; gap: 2px; line-height: 1.3; }
 #exemplo small { font-size: 14px; font-weight: 700; }
-#exemplo > span { font-size: 16px; min-height: 2.600em; display: grid; overflow: hidden; }
+#exemplo > span { font-size: 16px; min-height: 2.600em; display: grid; }
 #exemplo > span > span { grid-area: 1 / 1; }
 #exemplo:active { background: #ffa066; }
 
@@ -32,16 +32,22 @@
 [data-v="lista"] #doca::before { opacity: 1; transform: none; }
 #doca::after { content: ""; position: absolute; left: 50%; bottom: 14px; width: 96px; height: 96px; margin-left: -48px; border-radius: 50%; background: var(--laranja); border: 7px solid var(--tinta); transform: scale(0); transition: transform .5s cubic-bezier(.2, 1.5, .4, 1); }
 [data-v="lista"] #doca::after { transform: none; }
-.lado { position: relative; border: 0; background: none; min-height: 60px; font-size: 14.500px; font-weight: 700; display: grid; justify-items: center; align-content: center; gap: 3px; transition: color .2s; border-radius: 18px; }
+.lado { position: relative; border: 0; background: none; min-height: 60px; font-size: 14.500px; font-weight: 700; display: grid; justify-items: center; align-content: center; gap: 3px; transition: color .2s, opacity .2s, visibility .2s; border-radius: 18px; }
+[data-v="ouvindo"] .lado { opacity: 0; visibility: hidden; }
 .lado svg { width: 26px !important; height: 26px !important; }
 [data-v="lista"] .lado { color: #fff; }
 .lado em { position: absolute; top: 3px; left: calc(50% + 7px); font-style: normal; font-weight: 700; font-size: 13px; min-width: 22px; height: 22px; border-radius: 11px; padding: 0 6px; background: var(--tinta); color: #fff; display: grid; place-items: center; }
+[data-v="lista"] #b-caderno em { display: none; }
 [data-v="lista"] .lado em { background: var(--laranja); color: var(--tinta); }
 
 /* escuta */
-#ouvindo { position: absolute; inset: calc(76px + var(--t)) 0 45%; padding: 0 var(--e); z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; max-width: 900px; margin: auto; }
-.vivo { font-weight: 700; font-stretch: 110%; font-size: 38px; line-height: 1.14; letter-spacing: -.02em; overflow-y: auto; scrollbar-width: none; padding-bottom: 20px; }
-.vivo span { display: inline-block; white-space: pre; transform-origin: 0 100%; }
+#ouvindo { position: absolute; inset: calc(74px + var(--t)) 0 44%; padding: 0 var(--e); z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; max-width: 900px; margin: auto; }
+.vivo { font-weight: 700; font-stretch: 110%; font-size: 34px; line-height: 1.16; letter-spacing: -.02em; overflow-y: auto; scrollbar-width: none; padding-bottom: 16px; flex: 0 1 auto; max-height: 56%; min-height: 1.4em; }
+.vivo span { display: inline-block; white-space: pre; transform-origin: 0 100%; opacity: .72; transition: background-color .18s, opacity .18s; border-radius: 5px; } .vivo span.ok { background: var(--pessego); opacity: 1 !important; border-radius: 0; } .vivo span.t1 { background: #fff0e4; } .vivo span.ini { border-radius: 8px 0 0 8px; margin-left: -4px; padding-left: 4px; } .vivo span.fim { border-radius: 0 8px 8px 0; } .vivo span.ini.fim { border-radius: 8px; }
+.fichas { flex: 0 1 auto; min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-end; gap: 8px; margin: 0 -14px 6px; padding: 10px 14px; } .fichas:empty { margin: 0; padding: 0; }
+.cheia { -webkit-mask: linear-gradient(#0000, #000 40px); mask: linear-gradient(#0000, #000 40px); }
+.ficha { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-height: 46px; padding: 6px 15px 6px 7px; border-radius: 14px; background: var(--tinta); color: #fff; font-weight: 700; font-size: 16.500px; line-height: 1.2; box-shadow: 0 6px 14px #7a2c0045; } .ficha b { flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--laranja); color: var(--tinta); display: grid; place-items: center; } .ficha .icn { width: 21px; height: 21px; } .ficha > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pronto { position: absolute; left: 50%; bottom: calc(18px + var(--b)); margin-left: -104px; width: 208px; height: 62px; z-index: 8; border: 0; border-radius: 19px; background: #fff; color: var(--tinta); font-weight: 800; font-stretch: 112%; font-size: 20px; overflow: hidden; box-shadow: 0 8px 22px #0004; } #pronto i { position: absolute; inset: 0; background: var(--pessego); transform: scaleX(0); transform-origin: 0 50%; } #pronto span { position: relative; } #pronto:active { scale: .96; }
 .vivo:empty::before { content: attr(data-dica); opacity: .8; }
 .vivo mark, .dito mark, .frase-demo mark { --m: 0%; color: inherit; background: linear-gradient(var(--pessego), var(--pessego)) no-repeat 0 0 / var(--m) 100%; border-radius: 6px; padding: 0 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
@@ -56,6 +62,7 @@
 .cabeca { padding: 8px var(--e) 22px; width: 100%; max-width: 1120px; margin: 0 auto; }
 #lt { font-size: clamp(38px, 11.200vw, 68px); font-stretch: 122%; }
 .dito { margin-top: 12px; font-size: 16.500px; line-height: 1.5; font-weight: 500; max-width: 70ch; }
+.dito:not(.toda) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding-left: 4px; margin-left: -4px; } .dito[hidden] { display: none; }
 .voa { position: fixed; z-index: 9; background: var(--tinta); border-radius: 8px; transform-origin: 0 0; pointer-events: none; }
 .chapa { flex: 1 0 auto; background: var(--claro); border-radius: 28px 28px 0 0; padding: 14px 14px calc(170px + var(--b)); }
 .chapa > * { max-width: 1080px; margin-inline: auto; }
@@ -89,7 +96,7 @@
 .selo { width: 44px; height: 48px; display: grid; place-items: center; color: var(--brasa); } .selo svg { width: 26px; height: 26px; }
 .corpo-item { display: grid; gap: 12px; padding: 6px 6px 0; }
 .corpo-item .link { font-size: 15px; color: #453d36; }
-.linha-bt { display: flex; flex-wrap: wrap; gap: 8px; } .linha-bt > * { flex: 1 1 auto; }
+.linha-bt { display: flex; flex-wrap: wrap; gap: 8px; } .linha-bt > * { flex: 1 1 auto; } .linha-bt > .so-icone { flex: 0 0 54px; padding: 0; }
 /* recado vira balão */
 .balao-msg { border: 0; background: #dcf3cd; border-radius: 18px 18px 5px 18px; padding: 13px 15px; font-size: 17px; line-height: 1.42; resize: none; overflow: hidden; }
 .tons { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--claro); border-radius: 13px; padding: 4px; }
@@ -123,7 +130,7 @@
 .nome-compra .n { background: linear-gradient(currentColor, currentColor) no-repeat 0 54% / 0 2.500px; transition: background-size .28s, opacity .28s; }
 .ok .n { background-size: 100% 2.500px; opacity: .6; }
 
-@media (max-width: 899px) and (max-height: 690px) { #inicio h1 { font-size: clamp(44px, 14.600vw, 70px); } .sub { font-size: 16.500px; margin-top: 11px; } #exemplo { margin-top: 11px; } #exemplo > span { font-size: 15px; } }
+@media (max-width: 899px) and (max-height: 690px) { #lt { font-size: clamp(27px, 7.900vw, 40px); } .cabeca { padding: 4px var(--e) 16px; } .dito { margin-top: 8px; } .dito:not(.toda) { -webkit-line-clamp: 2; } #inicio h1 { font-size: clamp(44px, 14.600vw, 70px); } .sub { font-size: 16.500px; margin-top: 11px; } #exemplo { margin-top: 11px; } #exemplo > span { font-size: 15px; } }
 @media (min-width: 900px) {
   #inicio { width: 52%; inset: 0 auto 0 0; padding: 0 0 100px max(5vw, calc(50vw - 620px)); display: flex; flex-direction: column; justify-content: center; }
   #inicio h1 { font-size: clamp(80px, 9.400vw, 156px); }
@@ -133,7 +140,7 @@
   [data-v="inicio"] .lado { grid-auto-flow: column; background: #ff8a43; padding: 0 22px 0 18px; min-height: 56px; border-radius: 16px; font-size: 17px; gap: 10px; align-items: center; }
   [data-v="inicio"] .lado em { position: static; }
   [data-v="inicio"] .lado:hover, #exemplo:hover { background: #ff9a5c; }
-  .vivo { font-size: 58px; } #ouvindo { inset: 90px 0 44%; }
+  .vivo { font-size: 52px; } #ouvindo { inset: 90px 0 44%; }
   #topo { padding: 16px 22px; } #lista { inset: 80px 0 0; }
   .chapa { padding: 22px 24px 170px; }
 }
